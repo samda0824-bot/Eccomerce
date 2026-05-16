@@ -2,80 +2,62 @@
 
 A Flask web app that scrapes second-hand marketplaces and classifieds to surface the best deals based on the gap between MSRP and current listed price.
 
----
+Features
 
-## Features
+Scrapes Craigslist listings and queries eBay's API for live secondhand pricing
+Calculates deal score based on MSRP vs. listed price difference
+Ranks deals by discount percentage, absolute savings, or listing freshness
+Supports multiple categories (electronics, furniture, vehicles, etc.)
+Lightweight Flask backend with a simple, clean frontend
 
-- Scrapes Craigslist listings and queries eBay's API for live secondhand pricing
-- Calculates deal score based on MSRP vs. listed price difference
-- Ranks deals by discount percentage, absolute savings, or listing freshness
-- Supports multiple categories (electronics, furniture, vehicles, etc.)
-- Lightweight Flask backend with a simple, clean frontend
 
----
+Stack
 
-## Stack
+Backend: Python, Flask
+Scraping: BeautifulSoup4, Requests (Craigslist + other permitted classifieds)
+APIs: eBay Browse API, Facebook Marketplace (where accessible), OfferUp
+MSRP Reference: Google Shopping API or manual seed data
+Data: SQLite for listing cache and price history
 
-- **Backend:** Python, Flask
-- **Scraping:** BeautifulSoup4, Requests (Craigslist + other permitted classifieds)
-- **APIs:** eBay Browse API, Facebook Marketplace (where accessible), OfferUp
-- **MSRP Reference:** Google Shopping API or manual seed data
-- **Data:** SQLite for listing cache and price history
 
----
+Supported Platforms
+PlatformMethodNotesCraigslistScraperPermitted; no auth requiredeBayOfficial APIRequires API keyOfferUpScraperCheck regional ToSFacebook MarketplaceScraperLimited; login-wall risk
 
-## Supported Platforms
-
-| Platform | Method | Notes |
-|---|---|---|
-| Craigslist | Scraper | Permitted; no auth required |
-| eBay | Official API | Requires API key |
-| OfferUp | Scraper | Check regional ToS |
-| Facebook Marketplace | Scraper | Limited; login-wall risk |
-
----
-
-## Getting Started
-
-```bash
-git clone https://github.com/yourname/tyche.git
+Getting Started
+bashgit clone https://github.com/yourname/tyche.git
 cd tyche
 pip install -r requirements.txt
 cp .env.example .env  # add your API keys
 flask run
-```
 
----
+Environment Variables
+VariableDescriptionFLASK_SECRET_KEYApp secret keyEBAY_APP_IDeBay developer app IDEBAY_CERT_IDeBay cert IDSCRAPE_DELAYDelay between requests (default: 2s)CRAIGSLIST_CITIESComma-separated city slugs (e.g. miami,nyc)
 
-## Environment Variables
+Ethical Scraping Policy
+This project only scrapes platforms that permit crawling per their robots.txt. Rate limiting and request delays are enforced by default. No login-walled or session-gated data is accessed without explicit API support.
 
-| Variable | Description |
-|---|---|
-| `FLASK_SECRET_KEY` | App secret key |
-| `EBAY_APP_ID` | eBay developer app ID |
-| `EBAY_CERT_ID` | eBay cert ID |
-| `SCRAPE_DELAY` | Delay between requests (default: 2s) |
-| `CRAIGSLIST_CITIES` | Comma-separated city slugs (e.g. `miami,nyc`) |
+Development Resources
+python## Las bibliotecas que voy a utilizar:
+- Scrapy — framework completo de scraping con concurrencia y pipelines
+- python-craigslist — wrapper específico para búsquedas en Craigslist
 
----
+## Referencias útiles:
+- python-craigslist — abstracción de URLs y parsing de resultados por ciudad y categoría
+- eBay Browse API Docs — referencia oficial para búsqueda de listings en tiempo real
 
-## Ethical Scraping Policy
+## Los artículos de la guía que me ayudarán durante el desarrollo:
+- Arquitectura Flask + scraping + SQLite + HTMX para UI reactiva ligera... [Leer artículo](https://testdriven.io/blog/flask-htmx-tailwind/)
+- Cómo construir spiders modulares por plataforma con Scrapy... [Leer artículo](https://docs.scrapy.org/en/latest/intro/tutorial.html)
 
-This project only scrapes platforms that permit crawling per their `robots.txt`. Rate limiting and request delays are enforced by default. No login-walled or session-gated data is accessed without explicit API support.
+Roadmap
 
----
+ Craigslist geo-filtering by radius
+ eBay sold listings for real market value benchmarking
+ Price history tracking per product category
+ Deal alerts via email/webhook
+ User watchlists and saved searches
+ Scam listing heuristics (flagging suspiciously low prices)
 
-## Roadmap
 
-- [ ] Craigslist geo-filtering by radius
-- [ ] eBay sold listings for real market value benchmarking
-- [ ] Price history tracking per product category
-- [ ] Deal alerts via email/webhook
-- [ ] User watchlists and saved searches
-- [ ] Scam listing heuristics (flagging suspiciously low prices)
-
----
-
-## License
-
+License
 MIT
